@@ -3,7 +3,7 @@
 ## 이 단계에서 배우는 것
 
 - Astro Content Collections의 개념과 왜 사용하는지
-- `src/content/` 디렉토리 구조와 Zod 스키마로 frontmatter를 타입 안전하게 정의하는 방법
+- `src/content.config.ts`와 Zod 스키마로 frontmatter를 타입 안전하게 정의하는 방법
 - Markdown 파일을 컬렉션에 등록하고 불러오는 방법
 
 ## 기존 방식과 무엇이 다른가
@@ -25,7 +25,9 @@ React의 경험과 연결하면 — Zod 스키마는 `zod`로 API 응답을 검�
 
 ### 1. 콘텐츠 컬렉션 설정 파일 만들기
 
-`src/content/config.ts`를 만들고 `blog` 컬렉션의 스키마를 정의한다.
+> **Astro v5+ 주의**: 설정 파일 위치와 구조가 이전 버전과 다르다.
+
+`src/content.config.ts`(src 바로 아래, content 디렉토리 안이 아님)를 만들고 `blog` 컬렉션의 스키마를 정의한다.
 
 힌트 — 스키마가 가져야 할 필드:
 - `title: z.string()` — 글 제목
@@ -33,13 +35,15 @@ React의 경험과 연결하면 — Zod 스키마는 `zod`로 API 응답을 검�
 - `description: z.string()` — 짧은 설명
 - `tags: z.array(z.string()).optional()` — 태그 배열 (선택)
 
-Astro의 `defineCollection`과 `z`는 `astro:content`에서 가져온다.
+v5+에서는 `defineCollection`은 `astro:content`에서, `z`는 `zod`에서 가져온다. 그리고 `loader`를 반드시 지정해야 한다.
 
 ```typescript
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'zod';
 
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     // 위 필드들을 여기 채운다
   }),
@@ -47,6 +51,8 @@ const blog = defineCollection({
 
 export const collections = { blog };
 ```
+
+`glob` loader는 `./src/content/blog/` 안의 모든 `.md` 파일을 자동으로 찾아준다.
 
 ### 2. 샘플 글 파일 만들기
 
@@ -67,7 +73,7 @@ tags: ["astro", "블로그"]
 Markdown 문법이 그대로 동작한다.
 ```
 
-파일명이 나중에 URL slug가 된다. `hello-world.md` → `/posts/hello-world`
+파일명이 나중에 `post.id`가 된다. `hello-world.md` → id: `"hello-world.md"` (4단계에서 URL로 변환한다).
 
 ### 3. index.astro에서 컬렉션 불러오기
 
@@ -81,13 +87,12 @@ const posts = await getCollection('blog');
 
 `getCollection`은 `async`이므로 `await`가 필요하다. Astro frontmatter에서 top-level `await`가 허용된다.
 
-불러온 `posts`의 각 항목 구조:
+불러온 `posts`의 각 항목 구조 (v5+):
 
 ```typescript
 {
-  id: string;        // 파일명 (예: "hello-world.md")
-  slug: string;      // URL용 slug (예: "hello-world")
-  data: {            // config.ts에서 정의한 스키마 필드들
+  id: string;        // 파일명 기반 (예: "hello-world.md")
+  data: {            // content.config.ts에서 정의한 스키마 필드들
     title: string;
     date: Date;
     description: string;
@@ -96,6 +101,8 @@ const posts = await getCollection('blog');
   body: string;      // Markdown 본문 (raw)
 }
 ```
+
+> v4 이하의 `post.slug`는 v5+에서 `post.id`로 바뀌었다. `slug` 프로퍼티는 더 이상 없다.
 
 `PostCard`에 넘길 때는 `post.data.title`, `post.data.date` 형식으로 접근한다.
 
@@ -117,7 +124,7 @@ const posts = (await getCollection('blog')).sort(
 
 ## 검증 — 이게 됐다는 걸 어떻게 아는가
 
-- [ ] `src/content/config.ts`에 `blog` 컬렉션 스키마가 정의됐다.
+- [ ] `src/content.config.ts`에 `blog` 컬렉션 스키마가 정의됐다 (`src/content/config.ts`가 아님에 주의).
 - [ ] `src/content/blog/` 안에 `.md` 파일이 2개 이상 있다.
 - [ ] `http://localhost:4321/`에서 컬렉션에서 불러온 글 목록이 보인다.
 - [ ] frontmatter에 필수 필드(`title`, `date`)를 빠뜨린 파일을 만들면 `npm run dev` 터미널에 타입 에러가 뜬다 (Zod 검증 확인).
@@ -126,8 +133,8 @@ const posts = (await getCollection('blog')).sort(
 
 ## 막히면
 
-- `astro:content` import 에러: Astro 2.x 이하 버전이면 Content Collections가 없다. `npm list astro`로 버전을 확인하고 v3+ 인지 확인.
-- `getCollection('blog')`가 빈 배열: `src/content/config.ts`에서 컬렉션 이름이 `blog`로 일치하는지, 파일이 `src/content/blog/` 안에 있는지 확인.
+- `LegacyContentConfigError`: `src/content/config.ts`가 아니라 `src/content.config.ts`에 파일을 만들었는지 확인. `loader`도 빠뜨리지 않았는지 확인.
+- `getCollection('blog')`가 빈 배열: `src/content.config.ts`에서 컬렉션 이름이 `blog`로 일치하는지, 글 파일이 `src/content/blog/` 안에 있는지 확인.
 - `date` 필드 파싱 에러: `date: 2026-05-01`을 따옴표 없이 쓰면 Astro가 `Date` 객체로 자동 파싱한다. 따옴표로 감싸면 string으로 인식해서 Zod 에러가 난다.
 - `PostCard`에 Date 타입 전달 에러: `PostCard.astro`의 `interface Props`에서 `date: string`을 `date: Date`로 바꿨는지 확인.
 - 그래도 막히면 에러 메시지 전체를 가져와서 물어봐라.
