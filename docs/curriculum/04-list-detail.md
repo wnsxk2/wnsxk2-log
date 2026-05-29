@@ -38,7 +38,7 @@ import Layout from '../../layouts/Layout.astro';
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
   return posts.map(post => ({
-    params: { slug: post.id.replace(/\.md$/, '') },  // "hello-world.md" → "hello-world"
+    params: { slug: post.id },  // glob loader가 이미 확장자를 뺀 slug를 반환한다
     props: { post },
   }));
 }
@@ -85,7 +85,7 @@ const { Content } = await render(post);
     title={post.data.title}
     date={post.data.date}
     description={post.data.description}
-    slug={post.id.replace(/\.md$/, '')}
+    slug={post.id}
   />
 ))}
 ```
@@ -114,7 +114,7 @@ npm run build
 ## 막히면
 
 - `getStaticPaths` 없이 동적 라우트를 쓰면 빌드 에러가 난다: Astro는 정적 사이트가 기본이라 경로 목록이 반드시 필요하다.
-- `post.slug`를 쓰면 `undefined`가 나온다: v5+에서는 `post.id`를 사용한다. `post.id`에는 `.md` 확장자가 붙어 있으므로 `.replace(/\.md$/, '')`로 제거한다.
+- `post.slug`를 쓰면 `undefined`가 나온다: v5+에서는 `post.id`를 사용한다. `glob` loader는 이미 확장자를 제거한 slug 형태로 id를 반환하므로 별도 처리가 필요 없다.
 - `render is not a function` 에러: `render`를 `astro:content`에서 import했는지 확인. v4 이하의 `post.render()` 메서드 방식은 v5+에서 동작하지 않는다.
 - `<Content />`가 빈 화면: `render(post)`의 반환값을 구조분해해서 `Content`를 꺼냈는지 확인 (`const { Content } = await render(post)`).
 - 그래도 막히면 에러 메시지 전체를 가져와서 물어봐라.

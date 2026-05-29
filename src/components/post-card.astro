@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  description: string;
+  slug: string;
+}
+const {title, date, description, slug} = Astro.props;
+const formatted = new Date(date).toLocaleDateString('ko-KR');
+---
+
+<div>
+  <h2>{title}</h2>
+  <time>{formatted}</time>
+  <p>{description}</p>
+  <a href={`/posts/${slug}`}>Read more</a>
+</div>

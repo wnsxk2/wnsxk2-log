@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/layout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => {
+    console.log(post);
+    return {
+        params: { slug: post.id },  // "hello-world.md" → "hello-world"
+        props: { post },
+    }
+  });
+}
+
+const { post } = Astro.props;
+
+const { Content } = await render(post);
+---
+<Layout title={post.data.title}>
+  <article>
+    <h1>{post.data.title}</h1>
+    <time>{post.data.date.toLocaleDateString('ko-KR')}</time>
+    <Content />
+  </article>
+</Layout>
