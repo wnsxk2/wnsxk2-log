@@ -1,11 +1,11 @@
 # Astro 블로그 커리큘럼 — 진행 체크리스트
 
 ## 커리큘럼 문서 작성 (Claude 담당)
-- [ ] curriculum/README.md
-- [ ] curriculum/00-setup.md
-- [ ] curriculum/01-astro-components.md
-- [ ] curriculum/02-layouts-routing.md
-- [ ] curriculum/03-content-collections.md (3단계 시작 전 작성)
+- [x] curriculum/README.md
+- [x] curriculum/00-setup.md
+- [x] curriculum/01-astro-components.md
+- [x] curriculum/02-layouts-routing.md
+- [x] curriculum/03-content-collections.md
 - [ ] curriculum/04-list-detail.md
 - [ ] curriculum/05-content-features.md
 - [ ] curriculum/06-react-islands.md
@@ -13,9 +13,9 @@
 - [ ] curriculum/08-deploy.md
 
 ## 사용자 진행 단계
-- [ ] 0단계: 환경 준비 & 프로젝트 생성
-- [ ] 1단계: Astro 컴포넌트 기초
-- [ ] 2단계: 레이아웃 & 라우팅
+- [x] 0단계: 환경 준비 & 프로젝트 생성
+- [x] 1단계: Astro 컴포넌트 기초
+- [x] 2단계: 레이아웃 & 라우팅
 - [ ] 3단계: Content Collections로 글 관리
 - [ ] 4단계: 글 목록 & 상세 페이지
 - [ ] 5단계: 콘텐츠 기능 강화
