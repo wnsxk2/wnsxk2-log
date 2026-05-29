@@ -8,12 +8,12 @@
 
 ## React(CRA/Vite)와 무엇이 다른가
 
-| | CRA / Vite + React | Astro |
-|---|---|---|
-| 진입점 | `src/index.tsx` + `App.tsx` | `src/pages/index.astro` |
-| 라우팅 | React Router 별도 설치 | 파일 시스템 기반 (Next.js와 유사) |
-| 기본 출력 | JS 번들 + hydration | **HTML 정적 출력 (JS 없음이 기본)** |
-| 컴포넌트 확장자 | `.tsx` / `.jsx` | `.astro` (+ `.tsx`도 함께 쓸 수 있음) |
+|                 | CRA / Vite + React          | Astro                                 |
+| --------------- | --------------------------- | ------------------------------------- |
+| 진입점          | `src/index.tsx` + `App.tsx` | `src/pages/index.astro`               |
+| 라우팅          | React Router 별도 설치      | 파일 시스템 기반 (Next.js와 유사)     |
+| 기본 출력       | JS 번들 + hydration         | **HTML 정적 출력 (JS 없음이 기본)**   |
+| 컴포넌트 확장자 | `.tsx` / `.jsx`             | `.astro` (+ `.tsx`도 함께 쓸 수 있음) |
 
 Astro의 핵심 철학은 **"기본적으로 JS를 클라이언트에 보내지 않는다"**는 것이다. 인터랙티브한 부분에만 선택적으로 JS를 붙인다 (이건 6단계에서 다룬다).
 
@@ -75,10 +75,10 @@ npm run dev
 
 ## 검증 — 이게 됐다는 걸 어떻게 아는가
 
-- [ ] `npm run dev` 실행 시 오류 없이 서버가 뜬다.
-- [ ] `http://localhost:4321`에서 페이지가 보인다.
-- [ ] `src/pages/index.astro`를 수정하면 브라우저에 즉시 반영된다.
-- [ ] 브라우저 개발자 도구 → Network 탭에서 페이지 로드 시 별도 JS 번들이 없거나 최소한임을 확인한다 (Astro의 "Zero JS" 철학).
+- [x] `npm run dev` 실행 시 오류 없이 서버가 뜬다.
+- [x] `http://localhost:4321`에서 페이지가 보인다.
+- [x] `src/pages/index.astro`를 수정하면 브라우저에 즉시 반영된다.
+- [x] 브라우저 개발자 도구 → Network 탭에서 페이지 로드 시 별도 JS 번들이 없거나 최소한임을 확인한다 (Astro의 "Zero JS" 철학).
 
 ## 막히면
 

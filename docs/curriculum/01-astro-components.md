@@ -11,11 +11,19 @@
 **문법 비교 — React 컴포넌트 (Card.tsx):**
 
 ```tsx
-interface Props { title: string; date: string; }
+interface Props {
+  title: string;
+  date: string;
+}
 
 export default function Card({ title, date }: Props) {
   const formatted = new Date(date).toLocaleDateString('ko-KR');
-  return <div><h2>{title}</h2><time>{formatted}</time></div>;
+  return (
+    <div>
+      <h2>{title}</h2>
+      <time>{formatted}</time>
+    </div>
+  );
 }
 ```
 
@@ -37,13 +45,13 @@ const formatted = new Date(date).toLocaleDateString('ko-KR');
 
 핵심 차이점.
 
-| | React | Astro |
-|---|---|---|
-| 스크립트 위치 | 컴포넌트 함수 안 | `---` 구분자 위 (frontmatter) |
-| 실행 시점 | 브라우저 런타임 | **빌드 시 서버** (클라이언트에 JS가 없음) |
-| Props 접근 | 함수 파라미터 | `Astro.props` |
-| 상태(useState) | 사용 가능 | **없음** — 상태가 필요하면 React 섬을 쓴다 |
-| return | JSX | `---` 아래 HTML 템플릿 |
+|                | React            | Astro                                      |
+| -------------- | ---------------- | ------------------------------------------ |
+| 스크립트 위치  | 컴포넌트 함수 안 | `---` 구분자 위 (frontmatter)              |
+| 실행 시점      | 브라우저 런타임  | **빌드 시 서버** (클라이언트에 JS가 없음)  |
+| Props 접근     | 함수 파라미터    | `Astro.props`                              |
+| 상태(useState) | 사용 가능        | **없음** — 상태가 필요하면 React 섬을 쓴다 |
+| return         | JSX              | `---` 아래 HTML 템플릿                     |
 
 **핵심**: `---` 안의 코드는 **빌드할 때 한 번만 실행**된다. `console.log`를 찍어도 브라우저 콘솔이 아니라 빌드 터미널에 나온다.
 
@@ -54,6 +62,7 @@ const formatted = new Date(date).toLocaleDateString('ko-KR');
 `src/components/` 디렉토리를 만들고 `PostCard.astro` 파일을 생성한다.
 
 이 컴포넌트는 다음 props를 받는다.
+
 - `title: string` — 글 제목
 - `date: string` — 날짜 문자열 (예: `"2026-05-29"`)
 - `description: string` — 짧은 설명
@@ -104,11 +113,11 @@ frontmatter 안에 `console.log('이건 어디서 나올까?')` 를 추가하고
 
 ## 검증 — 이게 됐다는 걸 어떻게 아는가
 
-- [ ] `src/components/PostCard.astro`가 생성됐다.
-- [ ] `http://localhost:4321`에서 카드가 2개 이상 렌더링된다.
-- [ ] 날짜가 한국어 형식(예: `2026년 5월 1일`)으로 표시된다.
-- [ ] 브라우저 개발자 도구 → Elements에서 `<script>` 태그가 없음을 확인한다 (PostCard는 정적 컴포넌트).
-- [ ] `console.log`가 터미널(서버)에만 찍히고 브라우저 콘솔에는 없음을 확인한다.
+- [x] `src/components/PostCard.astro`가 생성됐다.
+- [x] `http://localhost:4321`에서 카드가 2개 이상 렌더링된다.
+- [x] 날짜가 한국어 형식(예: `2026년 5월 1일`)으로 표시된다.
+- [x] 브라우저 개발자 도구 → Elements에서 `<script>` 태그가 없음을 확인한다 (PostCard는 정적 컴포넌트).
+- [x] `console.log`가 터미널(서버)에만 찍히고 브라우저 콘솔에는 없음을 확인한다.
 
 ## 막히면
 

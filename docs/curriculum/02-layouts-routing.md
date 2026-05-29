@@ -10,11 +10,11 @@
 
 **라우팅 비교:**
 
-| | Next.js App Router | Astro |
-|---|---|---|
-| 디렉토리 | `app/about/page.tsx` | `src/pages/about.astro` |
-| 동적 라우트 | `app/posts/[slug]/page.tsx` | `src/pages/posts/[slug].astro` |
-| 레이아웃 | `layout.tsx` (자동 적용) | `Layout.astro` (수동으로 각 페이지에서 import) |
+|             | Next.js App Router          | Astro                                          |
+| ----------- | --------------------------- | ---------------------------------------------- |
+| 디렉토리    | `app/about/page.tsx`        | `src/pages/about.astro`                        |
+| 동적 라우트 | `app/posts/[slug]/page.tsx` | `src/pages/posts/[slug].astro`                 |
+| 레이아웃    | `layout.tsx` (자동 적용)    | `Layout.astro` (수동으로 각 페이지에서 import) |
 
 **`<slot />`과 `children` 비교:**
 
@@ -22,7 +22,12 @@ React 레이아웃:
 
 ```tsx
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <div><nav>...</nav>{children}</div>;
+  return (
+    <div>
+      <nav>...</nav>
+      {children}
+    </div>
+  );
 }
 ```
 
@@ -102,12 +107,12 @@ import PostCard from '../components/PostCard.astro';
 
 ## 검증 — 이게 됐다는 걸 어떻게 아는가
 
-- [ ] `src/layouts/Layout.astro`가 생성됐다.
-- [ ] `http://localhost:4321/`에서 네비게이션 바와 글 목록이 함께 보인다.
-- [ ] `http://localhost:4321/about`에서 자기소개 페이지가 보인다.
-- [ ] 두 페이지 모두 같은 레이아웃(네비게이션 포함)을 공유한다.
-- [ ] 존재하지 않는 경로로 가면 Astro 기본 404 페이지가 뜬다.
-- [ ] `<title>` 태그가 페이지마다 다르게 나온다 (브라우저 탭 이름 확인).
+- [x] `src/layouts/Layout.astro`가 생성됐다.
+- [x] `http://localhost:4321/`에서 네비게이션 바와 글 목록이 함께 보인다.
+- [x] `http://localhost:4321/about`에서 자기소개 페이지가 보인다.
+- [x] 두 페이지 모두 같은 레이아웃(네비게이션 포함)을 공유한다.
+- [x] 존재하지 않는 경로로 가면 Astro 기본 404 페이지가 뜬다.
+- [x] `<title>` 태그가 페이지마다 다르게 나온다 (브라우저 탭 이름 확인).
 
 ## 막히면
 
